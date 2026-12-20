@@ -90,7 +90,7 @@
 
   /* moving gradients only run while they are on screen */
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
-  window.live = r => r.querySelectorAll('.gt,.gs:not(.band),.btn-main,.mark-a,.ring,.ft-wm').forEach(e => { if (!e._l) { e._l = 1; io.observe(e); } });
+  window.live = r => r.querySelectorAll('.gt,.gs,.btn-main,.mark-a,.ring,.ft-wm').forEach(e => { if (!e._l) { e._l = 1; io.observe(e); } });
   motion(document); live(document);
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

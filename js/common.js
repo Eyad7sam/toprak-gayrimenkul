@@ -16,6 +16,9 @@
   window.waLink = t => `https://wa.me/${BS.wa}?text=${encodeURIComponent(t ? 'Merhaba, ' + t : 'Merhaba, size Toprak Gayrimenkul sitesinden ulaştım, ilanlarınız hakkında bilgi almak istiyorum.')}`;
   /* phones get the 760px copy of every picture; -t is the thumbnail */
   window.pic = s => `src="${s}" srcset="${s.replace('.webp', '-s.webp')} 760w, ${s} 1600w" sizes="(max-width:699px) 250px, 60vw"`; window.tiny = s => s.replace('.webp', '-t.webp');
+  /* a picture that is not there yet: a plain place with a picture icon in the middle */
+  window.shot = (s, alt = '', x = '') => s ? `<img ${pic(s)} alt="${alt}" loading="lazy" ${x}>` : NOP;
+  window.NOP = `<span class="nop" role="img" aria-label="Fotoğraf yakında eklenecek"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="5"/><circle cx="16" cy="19" r="3.600"/><path d="m6 34 11-10 8 7 6-5 11 9"/></svg><small>Fotoğraf yakında eklenecek</small></span>`;
   /* one film player for the site: stops and goes back to its cover as soon as it leaves the screen */
   window.film = (v, p) => {
     const rest = () => { p.classList.remove('off'); v.controls = false; };
@@ -73,7 +76,7 @@
   /* while the page moves, decorative gradients hold still, so every frame goes to the scroll */
   const calm = () => { if (!mv) document.documentElement.classList.add('mv'); clearTimeout(mv); mv = setTimeout(() => { mv = 0; document.documentElement.classList.remove('mv'); }, 160); };
   addEventListener('scroll', () => { onS(); calm(); }, { passive: true }); addEventListener('resize', meas); addEventListener('load', meas); meas(); window.headMeas = meas;
-  window.card = p => `<a class="pcard rv" href="project.html?id=${p.id}"><div class="ph"><img ${pic(p.cover)} alt="${p.name}" loading="lazy" data-par><span class="st ${p.status}">${p.statusTxt}</span>${p.ex ? '<span class="exm">Örnek</span>' : ''}</div><div class="pb"><div><h3>${p.name}</h3><p>${p.area}</p></div><div class="pr"><small>${p.statusTxt}</small><b>${p.priceTxt}</b></div></div><ul class="pk">${p.key.filter(k => !k[0].includes('$')).slice(0, 3).map(k => `<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join('')}</ul></a>`;
+  window.card = p => `<a class="pcard rv" href="project.html?id=${p.id}"><div class="ph">${shot(p.cover, p.name, 'data-par')}<span class="st ${p.status}">${p.statusTxt}</span>${p.ex ? '<span class="exm">Örnek</span>' : ''}</div><div class="pb"><div><h3>${p.name}</h3><p>${p.area}</p></div><div class="pr"><small>${p.statusTxt}</small><b>${p.priceTxt}</b></div></div><ul class="pk">${p.key.filter(k => !k[0].includes('$')).slice(0, 3).map(k => `<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join('')}</ul></a>`;
 
   /* Google reviews: a strip that moves by itself, stops under the finger or the mouse, and can be dragged */
   window.revs = run => {
@@ -92,7 +95,6 @@
     addEventListener('pointermove', e => { if (drag) { run.scrollLeft = s0 - (e.clientX - x0); if (run.scrollLeft >= half()) { run.scrollLeft -= half(); s0 -= half(); } else if (run.scrollLeft <= 0) { run.scrollLeft += half(); s0 += half(); } } });
     addEventListener('pointerup', () => { if (drag) { drag = false; run.classList.remove('dg'); pos = run.scrollLeft; } });
   };
-  window.slotCard = t => `<div class="pcard slot-p rv"><div class="ph"><span data-mark></span><span class="st">${t}</span></div><div class="pb"><div><h3>Yeni ilan</h3><p>Sıradaki ilanın fotoğrafları ve bilgileri için yer</p></div></div></div>`;
   /* the name at the bottom writes itself, letter by letter, while it is on screen */
   const pen = $('.pen'); $$('path', pen).forEach((p, i) => { p.setAttribute('pathLength', 1); p.style.setProperty('--i', i); });
   new IntersectionObserver(([e]) => pen.classList.toggle('go', e.isIntersecting), { threshold: .35 }).observe(pen);

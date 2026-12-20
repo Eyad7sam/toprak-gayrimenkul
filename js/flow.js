@@ -5,7 +5,7 @@
   const P = [], dot = h => { const i = document.createElement('i'); i.className = 'sp'; h.append(i); P.push(i); };
   const ro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--h', Math.round(e.target.offsetHeight) + 'px')));
   [...main.children].forEach(s => {
-    if (s.matches('.hero,.cz,.say')) return dot(s);                  // scenes that already hold the screen by themselves
+    if (s.matches('.hero,.cz,.say,.svx')) return dot(s);                  // scenes that already hold the screen by themselves
     if (s.tagName !== 'SECTION' || s.matches('.stories,.top,.pg-top,.pj-hero,.oth')) return;
     const w = document.createElement('div'); w.className = 'hd'; s.before(w); w.append(s); dot(w); s.style.setProperty('--h', s.offsetHeight + 'px'); ro.observe(s);
   });

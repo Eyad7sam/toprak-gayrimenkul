@@ -12,7 +12,7 @@
       const s0 = Math.min(W * .5, H * .36, 300) / 365, s1 = Math.max(W / 88, H / 64) * 1.25;
       const s = s0 * Math.pow(s1 / s0, V.z), k = Math.min(1, V.z * 1.7), kk = k * k * (3 - 2 * k);
       const px = CX + (FX - CX) * kk, py = CY + (FY - CY) * kk, oy = -H * .06 * (1 - kk);
-      x.setTransform(D, 0, 0, D, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#F3F4F5'; x.fillRect(0, 0, W, H);
+      x.setTransform(D, 0, 0, D, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#F3F5F9'; x.fillRect(0, 0, W, H);
       x.translate(W / 2, H / 2 + oy); x.scale(s, s); x.translate(-px, -py);
       if (V.light > 0) { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = V.light; x.fill(sil); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; }
       const g = x.createLinearGradient(10, 10, 350, 355); LOGO.STOPS.forEach(a => g.addColorStop(a[0], a[1]));
@@ -22,7 +22,7 @@
     size(); addEventListener('resize', size); draw();
     const done = () => { intro.remove(); lock(false); removeEventListener('resize', size); heroL(); };
     const go = () => {
-      const s0 = Math.min(W * .5, H * .36, 300) / 365; gsap.set(w, { xPercent: -50, y: 182 * s0 - H * .06 + 26, color: '#2E3740' });
+      const s0 = Math.min(W * .5, H * .36, 300) / 365; gsap.set(w, { xPercent: -50, y: 182 * s0 - H * .06 + 26, color: '#0A1A35' });
       gsap.timeline({ onUpdate: draw, onComplete: done }).timeScale(1.5)
         .to(V, { draw: 1, duration: .95, ease: 'power2.inOut' }, 0)
         .fromTo(w, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power1.out' }, .55)

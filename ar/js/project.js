@@ -7,24 +7,25 @@
   const plan = k => `<svg viewBox="0 0 320 240" aria-hidden="true">${PL[k].split(/(?=M)/).map((d, i) => `<path pathLength="1" style="--i:${i}" d="${d}"/>`).join('')}</svg>`;
   const subs = [['ov', 'نظرة عامة'], ['gal', 'الصور'], ['amen', 'المميزات'], ['loc', 'الموقع'], ['ask', 'استفسار']];
   const fig = a => `<figure data-open><img ${pic(a.s)} alt="${a.t}" loading="lazy" data-par><figcaption>${a.t}${a.ph ? '<small>صورة توضيحية</small>' : ''}</figcaption></figure>`;
-  const G = p.gallery;
+  const G = p.gallery, N = G.length;
   $('#app').innerHTML = `
-  <section class="pj-hero"><picture><source media="(max-width:699px)" srcset="${p.coverM}"><img id="pjI" src="${p.cover}" alt="${p.name}" fetchpriority="high"></picture>
+  <section class="pj-hero${p.cover ? '' : ' plain gs'}">${p.cover ? `<picture><source media="(max-width:699px)" srcset="${p.coverM}"><img id="pjI" src="${p.cover}" alt="${p.name}" fetchpriority="high"></picture>` : NOP}
     <div class="pj-in"><div class="wrap"><span class="ch">${p.statusTxt}</span>${p.ex ? '<span class="ch exm-h">مثال للعرض</span>' : ''}<h1 class="gt gd" data-k="1.4" data-now>${p.name}</h1><p class="loc">${ICO.pin}${p.area}</p><ul class="keys">${p.key.map(k => `<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join('')}</ul></div></div></section>
   <nav class="sub" aria-label="أقسام العقار"><div class="wrap sub-in">${subs.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join('')}</div></nav>
   <section class="sec" id="ov"><div class="wrap ov"><div><p class="lead" data-fill>${p.about[0]}</p><p class="txt" data-ty>${p.about[1]}</p><ul class="fit">${p.fit.map(f => `<li>${ICO.check}${f}</li>`).join('')}</ul></div><ul class="nums" data-up>${p.nums.map(n => `<li><b dir="ltr" data-reel>${n[0]}</b><span>${n[1]}</span></li>`).join('')}</ul></div></section>
-  <section class="gal" id="gal"><div class="wrap"><h2 class="gt" data-k="1.6">صور العقار</h2></div><div class="g-view" id="gv">${G.map((g, i) => `<div class="g-sl" data-i="${i}"><img ${pic(g.s)} alt="${g.t}" ${i > 2 ? 'loading="lazy"' : ''}></div>`).join('')}</div>
-    <div class="wrap"><div class="g-bar"><p class="g-cap"><span id="gT"></span><span class="c" dir="ltr" id="gC"></span></p><div class="g-nav"><button class="rnd" id="gP" aria-label="الصورة السابقة">${ICO.prev}</button><button class="rnd" id="gN" aria-label="الصورة التالية">${ICO.next}</button></div></div><div class="thumbs" id="gTh">${G.map((g, i) => `<button data-i="${i}" aria-label="${g.t}"><img src="${tiny(g.s)}" alt="" loading="lazy"></button>`).join('')}</div></div></section>
-  <section class="sec" id="amen"><div class="wrap am-g"><div class="am-im">${fig(p.amenImg)}${fig(p.amenImg2)}</div><div class="rv"><h2 class="gt" data-k="1.4">مميزات العقار</h2><ul class="am-l" data-up>${p.amen.map(a => `<li>${ICO[a[0]]}${a[1]}</li>`).join('')}</ul></div></div></section>
-  <section class="sec loc-s" id="loc"><div class="wrap lo-g"><div class="rv"><h2 class="gt" data-k="1.4">الموقع وما حوله</h2><ul class="lo-l" data-up>${p.near.map(n => `<li>${ICO.pin}${n}</li>`).join('')}</ul></div><div class="mapb rv" id="mp"><img ${pic(p.cover)} alt="" loading="lazy"><div><b>${p.area}</b><span>خريطة المنطقة. الموقع الدقيق نرسله لك عند الاستفسار.</span><button type="button" class="btn btn-gold" id="mB">افتح الخريطة</button></div></div></div></section>
+  <section class="gal" id="gal"><div class="wrap"><h2 class="gt" data-k="1.6">صور العقار</h2></div>${N ? `<div class="g-view" id="gv">${G.map((g, i) => `<div class="g-sl" data-i="${i}"><img ${pic(g.s)} alt="${g.t}" ${i > 2 ? 'loading="lazy"' : ''}></div>`).join('')}</div>
+    <div class="wrap"><div class="g-bar"><p class="g-cap"><span id="gT"></span><span class="c" dir="ltr" id="gC"></span></p><div class="g-nav"><button class="rnd" id="gP" aria-label="الصورة السابقة">${ICO.prev}</button><button class="rnd" id="gN" aria-label="الصورة التالية">${ICO.next}</button></div></div><div class="thumbs" id="gTh">${G.map((g, i) => `<button data-i="${i}" aria-label="${g.t}"><img src="${tiny(g.s)}" alt="" loading="lazy"></button>`).join('')}</div></div>` : `<div class="wrap"><div class="g-no">${NOP}</div><p class="g-nt">صور هذا العقار لم تُضف بعد.</p></div>`}</section>
+  <section class="sec" id="amen"><div class="wrap am-g${p.amenImg ? '' : ' solo'}">${p.amenImg ? `<div class="am-im">${fig(p.amenImg)}${p.amenImg2 ? fig(p.amenImg2) : ''}</div>` : ''}<div class="rv"><h2 class="gt" data-k="1.4">مميزات العقار</h2><ul class="am-l" data-up>${p.amen.map(a => `<li>${ICO[a[0]]}${a[1]}</li>`).join('')}</ul></div></div></section>
+  <section class="sec loc-s" id="loc"><div class="wrap lo-g"><div class="rv"><h2 class="gt" data-k="1.4">الموقع وما حوله</h2><ul class="lo-l" data-up>${p.near.map(n => `<li>${ICO.pin}${n}</li>`).join('')}</ul></div><div class="mapb rv" id="mp">${p.cover ? `<img ${pic(p.cover)} alt="" loading="lazy">` : ''}<div><b>${p.area}</b><span>خريطة المنطقة. الموقع الدقيق نرسله لك عند الاستفسار.</span><button type="button" class="btn btn-gold" id="mB">افتح الخريطة</button></div></div></div></section>
   <section class="sec contact" id="ask"><div class="wrap ct-g"><div class="rv"><h2 class="gt" data-k="1.4">اسأل عن هذا العقار</h2><p data-ty class="txt">نرسل لك السعر والتفاصيل، ونرتّب لك موعداً للمعاينة.</p><div class="row"><a class="btn btn-line" data-tel>${ICO.phone}اتصال</a></div></div><form class="form rv" data-form="${p.name}"></form></div></section>
-  <section class="oth"><div class="wrap"><h2 class="gt">عقارات أخرى</h2><div class="oth-l">${PROJECTS.filter(x => x.id !== p.id).slice(0, 3).map(x => `<a href="project.html?id=${x.id}"><img src="${tiny(x.cover)}" alt="" loading="lazy" width="132" height="100"><span><b>${x.name}</b><small>${x.area}</small><em>${x.statusTxt} · ${x.priceTxt}</em></span>${ICO.next}</a>`).join('')}</div></div></section>`;
+  <section class="oth"><div class="wrap"><h2 class="gt">عقارات أخرى</h2><div class="oth-l">${PROJECTS.filter(x => x.id !== p.id).slice(0, 3).map(x => `<a href="project.html?id=${x.id}">${x.cover ? `<img src="${tiny(x.cover)}" alt="" loading="lazy" width="132" height="100">` : NOP}<span><b>${x.name}</b><small>${x.area}</small><em>${x.statusTxt} · ${x.priceTxt}</em></span>${ICO.next}</a>`).join('')}</div></div></section>`;
   document.body.insertAdjacentHTML('beforeend', `<div class="ask"><div><small>${p.statusTxt}</small><b>${p.priceTxt}</b></div><a class="btn btn-main" target="_blank" rel="noopener" data-wa="أستفسر عن ${p.name}.">${ICO.wa}استفسر الآن</a></div>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="معرض الصور" inert><img alt=""><button class="rnd cl" aria-label="إغلاق">${ICO.x}</button><button class="rnd pv" aria-label="السابقة">${ICO.prev}</button><button class="rnd nx" aria-label="التالية">${ICO.next}</button><p></p></div>`);
   hydrate(document); headMeas();
 
+  if (N) {
   /* gallery: large centre picture, neighbours peeking at both sides */
-  const gv = $('#gv'), sl = $$('.g-sl', gv), th = $$('#gTh button'), lb = $('#lb'), N = G.length; let g = 0;
+  const gv = $('#gv'), sl = $$('.g-sl', gv), th = $$('#gTh button'), lb = $('#lb'); let g = 0;
   const lay = () => {
     const W = gv.clientWidth, H = gv.clientHeight, cw = Math.min(W * (W < 700 ? .84 : .62), H * 1.75), tw = Math.min(W < 700 ? W * .72 : W * .24, H * .62), gap = W < 700 ? 12 : 22;
     const wd = sl.map((e, i) => G[i].v ? Math.max(tw, Math.min(H * .62, W * .8)) : cw); sl.forEach((e, i) => e.style.width = wd[i] + 'px');
@@ -42,6 +43,7 @@
   $('.cl', lb).onclick = () => lbSet(false); $('.nx', lb).onclick = () => step(1); $('.pv', lb).onclick = () => step(-1);
   addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lbSet(false); if (e.key === 'ArrowLeft') step(DIR); if (e.key === 'ArrowRight') step(-DIR); });
   addEventListener('resize', lay); lay();
+  }
 
   $('#mB').onclick = () => { $('#mp').innerHTML = `<iframe title="خريطة المنطقة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(p.map)}&z=13&hl=${document.documentElement.lang}&output=embed"></iframe>`; };
 
@@ -49,6 +51,6 @@
   const A = $$('.sub a'), secs = subs.map(s => document.getElementById(s[0])), bar = $('.sub-in'); let on = -1;
   const spy = () => { let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (k === on) return; on = k; A.forEach((a, i) => a.classList.toggle('on', i === k)); if (k >= 0) { const a = A[k], r = bar.getBoundingClientRect(), b = a.getBoundingClientRect(); bar.scrollBy({ left: b.left + b.width / 2 - r.left - r.width / 2, behavior: 'smooth' }); } };
   let sq = 0; addEventListener('scroll', () => { if (!sq) sq = requestAnimationFrame(() => { sq = 0; spy(); }); }, { passive: true }); spy();
-  if (!REDUCE) { gsap.fromTo('#pjI', { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.pj-hero', start: 'top top', end: 'bottom top', scrub: .4 } }); gsap.fromTo('.pj-in .wrap > *', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .09, delay: .15 }); }
+  if (!REDUCE) { if (p.cover) gsap.fromTo('#pjI', { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.pj-hero', start: 'top top', end: 'bottom top', scrub: .4 } }); gsap.fromTo('.pj-in .wrap > *', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .09, delay: .15 }); }
   if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 200);
 })();
