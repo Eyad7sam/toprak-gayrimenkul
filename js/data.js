@@ -1,6 +1,6 @@
 /* كل محتوى Konum هون. */
 /* ضع رقم الOfis هون قبل ما تعرض Konum: tel بصيغة +90...، phone للعرض، wa بلا + ولا مسافات */
-window.BS = { tel: '', phone: '', wa: '', place: 'Başakşehir, İstanbul', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
+window.BS = { tel: '+902124881899', phone: '0212 488 18 99', wa: '', place: 'Başakşehir, İstanbul', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
 
 /* ex:1 يعني عقار Örnek ilan، بيتبدّل ببيانات الOfis الحقيقية. كل Fotoğraflar توضيحية (img/x) */
 window.PROJECTS = [

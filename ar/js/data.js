@@ -1,6 +1,6 @@
 /* كل محتوى الموقع هون. */
 /* ضع رقم المكتب هون قبل ما تعرض الموقع: tel بصيغة +90...، phone للعرض، wa بلا + ولا مسافات */
-window.BS = { tel: '', phone: '', wa: '', place: 'باشاك شهير، إسطنبول', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
+window.BS = { tel: '+902124881899', phone: '0212 488 18 99', wa: '', place: 'باشاك شهير، إسطنبول', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
 
 /* ex:1 يعني عقار مثال للعرض، بيتبدّل ببيانات المكتب الحقيقية. كل الصور توضيحية (img/x) */
 window.PROJECTS = [

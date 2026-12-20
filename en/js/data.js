@@ -1,6 +1,6 @@
 /* كل محتوى Location هون. */
 /* ضع رقم الOffice هون قبل ما تعرض Location: tel بصيغة +90...، phone للعرض، wa بلا + ولا مسافات */
-window.BS = { tel: '', phone: '', wa: '', place: 'Başakşehir, Istanbul', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
+window.BS = { tel: '+902124881899', phone: '0212 488 18 99', wa: '', place: 'Başakşehir, Istanbul', maps: 'Toprak Gayrimenkul Başakşehir İstanbul' };
 
 /* ex:1 يعني عقار Sample listing، بيتبدّل ببيانات الOffice الحقيقية. كل Photos توضيحية (img/x) */
 window.PROJECTS = [
